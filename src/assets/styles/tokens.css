@@ -1,0 +1,51 @@
+/* ---------------------------------------------------------------------------
+   Design tokens — sampled from the corporate deck colour palette
+   (#F26B1D / #22282D / #4A5560 / #D3D8DD / #F5F6F8 / #FDE9DC / #8A949E)
+   --------------------------------------------------------------------------- */
+:root {
+  /* Brand */
+  --c-orange: #f26b1d;
+  --c-orange-600: #d95a12;
+  --c-orange-050: #fde9dc;
+  --c-orange-100: #fbdcC8;
+
+  /* Neutrals */
+  --c-ink: #22282d;
+  --c-slate: #4a5560;
+  --c-muted: #8a949e;
+  --c-line: #d3d8dd;
+  --c-line-soft: #e8ebee;
+  --c-bg: #f5f6f8;
+  --c-white: #ffffff;
+
+  /* Typography */
+  --font-sans: Arial, "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: 24px;
+  --header-h: 72px;
+  --section-y: 96px;
+
+  /* Effects */
+  --radius: 6px;
+  --radius-lg: 10px;
+  --shadow-1: 0 1px 2px rgba(34, 40, 45, 0.06);
+  --shadow-2: 0 18px 40px -16px rgba(34, 40, 45, 0.28);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --section-y: 68px;
+    --gutter: 20px;
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --section-y: 112px;
+    --container: 1240px;
+  }
+}
