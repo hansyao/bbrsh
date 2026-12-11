@@ -31,16 +31,18 @@ npm run verify   # 校验所有图片引用存在 + 中英文案无缺项
 
 `dist/` 可直接丢到 Nginx / 对象存储；因使用相对路径，放在 `https://example.com/bbrsh/` 这类子目录下也无需改配置。
 
-## 部署（GitHub Pages）
+## 部署（GitHub Actions → GitHub Pages）
 
-```bash
-npm run deploy   # 构建 + 校验 + 把 dist/ 强制推送到 gh-pages 分支
-```
+推送到 `main` 即自动构建并发布，工作流见 `.github/workflows/deploy.yml`：
 
-- Pages 源：`gh-pages` 分支 `/` 根目录，构建产物只含 `index.html`、`assets/`、`images/`。
-- 脚本见 `scripts/deploy-pages.sh`；token 从 `~/.config/git-tokens/bbrsh` 读取（`BBRSH_TOKEN_FILE` 可覆盖）。
-- 站点在子路径 `/bbrsh/` 下运行，依赖 `vite.config.js` 里的 `base: './'`，请勿改成 `'/'`。
-- 若改用 GitHub Actions 部署（`.github/workflows/deploy.yml`），需要 token 具备 `workflow` 权限才能推送工作流文件；当前使用分支发布，因此只需 `repo` 权限。
+1. `npm ci` → `npm run build` → `npm run verify`
+2. `actions/configure-pages` + `actions/upload-pages-artifact` 上传 `dist/`
+3. `actions/deploy-pages` 发布（Pages 构建模式为 `workflow`）
+
+- 线上地址：https://blog.oneplus-solution.com/bbrsh/
+- 站点运行在子路径 `/bbrsh/` 下，依赖 `vite.config.js` 的 `base: './'`，不要改成 `'/'`。
+- 手动触发：Actions 页面选 “Deploy to GitHub Pages” → Run workflow，或 `gh workflow run "Deploy to GitHub Pages"`。
+- 推送工作流文件需要 token 具备 `Contents: write` + `Workflows: write`；修改 Pages 站点设置另需 `Pages: write`。
 
 ## 目录结构
 
