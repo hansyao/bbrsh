@@ -2,6 +2,11 @@
 
 基于 `bbrsh.pptx` 公司介绍制作的中英双语静态官网，Vue 3 + Vite 构建，纯静态输出。
 
+| | |
+|---|---|
+| 线上地址 | https://blog.oneplus-solution.com/bbrsh/ （GitHub Pages，域名继承自 `hansyao.github.io` 的自定义域名） |
+| 代码仓库 | https://github.com/hansyao/bbrsh |
+
 ## 技术栈
 
 | 项目 | 说明 |
@@ -25,6 +30,17 @@ npm run verify   # 校验所有图片引用存在 + 中英文案无缺项
 ```
 
 `dist/` 可直接丢到 Nginx / 对象存储；因使用相对路径，放在 `https://example.com/bbrsh/` 这类子目录下也无需改配置。
+
+## 部署（GitHub Pages）
+
+```bash
+npm run deploy   # 构建 + 校验 + 把 dist/ 强制推送到 gh-pages 分支
+```
+
+- Pages 源：`gh-pages` 分支 `/` 根目录，构建产物只含 `index.html`、`assets/`、`images/`。
+- 脚本见 `scripts/deploy-pages.sh`；token 从 `~/.config/git-tokens/bbrsh` 读取（`BBRSH_TOKEN_FILE` 可覆盖）。
+- 站点在子路径 `/bbrsh/` 下运行，依赖 `vite.config.js` 里的 `base: './'`，请勿改成 `'/'`。
+- 若改用 GitHub Actions 部署（`.github/workflows/deploy.yml`），需要 token 具备 `workflow` 权限才能推送工作流文件；当前使用分支发布，因此只需 `repo` 权限。
 
 ## 目录结构
 
