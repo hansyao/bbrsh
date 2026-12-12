@@ -1,7 +1,7 @@
 /**
  * Content / asset sanity check — run with `npm run verify`.
  *
- * 1. Every image referenced in src/data/content.js or index.html must exist in public/.
+ * 1. Every image or video referenced in src/data/content.js or index.html must exist in public/.
  * 2. Every bilingual field must be a complete { en, zh } pair (no missing translations).
  */
 import fs from 'node:fs'
@@ -33,10 +33,10 @@ walk(content, 'content')
 
 const referenced = new Set()
 const serialised = JSON.stringify(content)
-for (const match of serialised.matchAll(/images\/[A-Za-z0-9_/.-]+/g)) referenced.add(match[0])
+for (const match of serialised.matchAll(/(?:images|videos)\/[A-Za-z0-9_/.-]+/g)) referenced.add(match[0])
 
 const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
-for (const match of indexHtml.matchAll(/images\/[A-Za-z0-9_/.-]+/g)) referenced.add(match[0])
+for (const match of indexHtml.matchAll(/(?:images|videos)\/[A-Za-z0-9_/.-]+/g)) referenced.add(match[0])
 
 for (const rel of referenced) {
   if (!fs.existsSync(path.join(root, 'public', rel))) problems.push(`missing asset: public/${rel}`)

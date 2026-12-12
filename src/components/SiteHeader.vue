@@ -311,6 +311,13 @@ watch(locale, closeMenu)
 
 /* Responsive ------------------------------------------------------------- */
 /* 1280 px and up: full navigation + contact button */
+/* Seven navigation items need the room: the tagline returns only on very wide screens. */
+@media (max-width: 1599px) {
+  .brand__tagline {
+    display: none;
+  }
+}
+
 @media (max-width: 1279px) {
   .header__cta {
     display: none;

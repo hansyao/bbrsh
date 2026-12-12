@@ -33,6 +33,38 @@ npm run verify   # 校验所有图片引用存在 + 中英文案无缺项
 
 ## 部署（GitHub Actions → GitHub Pages）
 
+### 宣传片素材
+
+**中文版（60 秒）**：`public/videos/barbara-company-film-zh-60s-voiced.mp4` 含普通话 AI 旁白、原创配乐及内嵌简体中文字幕；同目录的 `barbara-company-film-zh-60s.srt`、`.jpg` 和 `.mp4` 分别是独立字幕、封面和静音版。中文标题与图注按英文版分镜重新排版，使用文泉驿正黑，不在英文字幕上叠字。中文文案集中在 `scripts/film_zh.py`。
+
+重做中文版时，两个渲染脚本均传入 `--seconds 60 --lang zh`。语音渲染需要在原有的 Kokoro 环境中额外安装 `misaki[zh]==0.9.4`；`--voices` 使用包含 `zf_xiaoxiao` 的 v1.0 音色库，而不是仅包含英文音色的精简库。中文和英文成片各自输出，不会互相覆盖。
+
+一分钟有声版：`public/videos/barbara-company-film-en-60s-voiced.mp4`。6–15 秒介绍电梯门机、驱动与家用电梯部件，15–24 秒介绍扶梯梯级、梳齿板和梯级自动化产线。另附同名系列的静音 MP4、英文 SRT 和 JPG 封面。以下两个渲染脚本分别加上 `--seconds 60` 即可重做长版；不加该参数仍然制作 30 秒版。长版分镜在 `scripts/film_minute.py`，梯级和梳齿板细节裁自仓库原始 `bbrsh.pptx` 第 8 页，不包含品牌标志区。
+
+`public/videos/barbara-company-film-en.mp4` 是 30 秒、1920×1080、25 fps 的 H.264 静音英文版。英文字幕已烧录，播放时不需要加载字幕轨。同目录附有可供剪辑的 `.srt` 字幕和 `.jpg` 封面。视频没有嵌入首页，不会增加首页加载流量。
+
+需要改片时，修改 `scripts/render-company-film.py` 中的分镜与英文文案，并运行 `python3 scripts/render-company-film.py`。本地渲染使用 Python 3 标准库、FFmpeg（libx264、librsvg）、ffprobe 以及 Liberation Sans、DejaVu Sans Mono 字体；只使用现有 PPT 提取图，不依赖云服务。网站的常规构建直接复制成片，无须在 CI 中渲染。
+
+另有 `public/videos/barbara-company-film-en-voiced.mp4`：同一画面，配 Kokoro `af_heart` 合成的美式英文旁白与原创器乐配乐。没有使用真人录音或声音克隆。音频随 MP4 一起分发；静音版仍可用于展会。
+
+重新制作有声版时，在独立的 Python 环境中安装 `kokoro-onnx==0.6.1`，从 [kokoro-onnx 模型发布页](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) 下载 `kokoro-v1.0.int8.onnx` 和 `voices-v1.0.bin`，在两者所在的目录运行：
+
+```bash
+python3 /home/hansyao/bbrsh/scripts/voice-company-film.py --model kokoro-v1.0.int8.onnx --voices voices-v1.0.bin
+```
+
+脚本读取现有 SRT 的台词和起止时间，在本机生成语音、合成配乐，再将音频与原视频轨封装。可加 `--preview opening.wav` 只试听第一句。模型不需要提交或上传到 GitHub Pages。
+
+### 站内播放器
+
+首页在「关于我们」之后新增了「宣传片」区块（导航项 Film / 宣传片，锚点 `#film`）。播放器按当前语言选择片源：英文站加载 `-en-60s-voiced.mp4`，中文站加载 `-zh-60s-voiced.mp4`，右上角标签同步显示 “English narration · 60 seconds” 或 “中文旁白 · 60 秒”。切换语言时组件先记录 `currentTime` 与播放状态，等新片源触发 `loadedmetadata` 后跳回原进度并继续播放，因此不会从头开始。
+
+性能与可访问性：`preload="none"` + 封面图，首屏不下载 4 MB 视频；`playsinline` 适配 iOS；字幕已烧录进画面，另外提供 MP4 与 SRT 下载链接。片源与文案分别在 `public/videos/` 和 `src/data/content.js` 的 `film` 字段中，`npm run verify` 会同时校验 `images/` 与 `videos/` 的引用。
+
+页头在 1600px 以下隐藏品牌副标题，为 7 个导航项留出空间；实测 320 / 360 / 768 / 1024 / 1161 / 1280 / 1440 / 1600 无横向溢出，导航文字未被压缩。
+
+### 网站发布
+
 推送到 `main` 即自动构建并发布，工作流见 `.github/workflows/deploy.yml`：
 
 1. `npm ci` → `npm run build` → `npm run verify`

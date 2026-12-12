@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import SiteHeader from './components/SiteHeader.vue'
 import HeroSection from './components/HeroSection.vue'
 import AboutSection from './components/AboutSection.vue'
+import FilmSection from './components/FilmSection.vue'
 import VisionSection from './components/VisionSection.vue'
 import PrinciplesSection from './components/PrinciplesSection.vue'
 import GrowthSection from './components/GrowthSection.vue'
@@ -39,6 +40,7 @@ onBeforeUnmount(() => {
   <main id="main">
     <HeroSection />
     <AboutSection />
+    <FilmSection />
     <VisionSection />
     <PrinciplesSection />
     <GrowthSection />

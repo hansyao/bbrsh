@@ -14,6 +14,7 @@ export const brand = {
 
 export const nav = [
   { id: 'about', label: { en: 'Who We Are', zh: '关于我们' } },
+  { id: 'film', label: { en: 'Film', zh: '宣传片' } },
   { id: 'products', label: { en: 'Products & Services', zh: '产品与服务' } },
   { id: 'capabilities', label: { en: 'Manufacturing', zh: '制造能力' } },
   { id: 'quality', label: { en: 'Quality', zh: '质量管理' } },
@@ -668,6 +669,46 @@ export const contact = {
     image: 'images/project-facade.jpg',
     imageAlt: { en: 'Aluminum facade project', zh: '铝制幕墙项目' }
   }
+}
+
+export const film = {
+  eyebrow: { en: 'Company film', zh: '企业宣传片' },
+  title: {
+    en: 'One minute inside the business.',
+    zh: '一分钟，看懂我们的业务。'
+  },
+  intro: {
+    en: 'A short walkthrough of the elevator, escalator and building components we supply, the Nantong base behind them, and the checks we run before delivery.',
+    zh: '用一分钟了解我们供应的电梯、扶梯与建筑零部件、背后的南通制造基地，以及交付前进行的检测。'
+  },
+  playerLabel: { en: 'Company film, 60 seconds', zh: '企业宣传片，时长 60 秒' },
+  note: {
+    en: 'Narration follows the site language. Captions are built into the picture.',
+    zh: '旁白随站点语言切换，字幕已嵌入画面。'
+  },
+  switchHint: {
+    en: 'Switch the language in the header to hear the other version.',
+    zh: '切换页头的语言，即可听到另一版旁白。'
+  },
+  duration: { en: '60 seconds', zh: '60 秒' },
+  download: { en: 'Download MP4', zh: '下载 MP4' },
+  subtitlesLabel: { en: 'Download subtitles (.srt)', zh: '下载字幕（.srt）' },
+  versions: [
+    {
+      lang: 'en',
+      src: 'videos/barbara-company-film-en-60s-voiced.mp4',
+      poster: 'videos/barbara-company-film-en-60s.jpg',
+      subtitles: 'videos/barbara-company-film-en-60s.srt',
+      narration: { en: 'English narration', zh: '英文旁白' }
+    },
+    {
+      lang: 'zh',
+      src: 'videos/barbara-company-film-zh-60s-voiced.mp4',
+      poster: 'videos/barbara-company-film-zh-60s.jpg',
+      subtitles: 'videos/barbara-company-film-zh-60s.srt',
+      narration: { en: 'Mandarin narration', zh: '中文旁白' }
+    }
+  ]
 }
 
 export const footer = {
